@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode Help",
+  "version": "1.0",
+  "description": "Learn LeetCode step-by-step with progressive reveal of data structures, algorithm, approach, code, and complexity.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/problems/*",
+        "https://leetcode.cn/problems/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["solutions.json"],
+      "matches": ["https://leetcode.com/*", "https://leetcode.cn/*"]
+    }
+  ]
+}

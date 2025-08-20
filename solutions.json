@@ -1,0 +1,260 @@
+[
+  {
+    "problemName": "two-sum",
+    "dataStructures": ["Array", "Hash Map"],
+    "algorithm": "Hash Table Lookup",
+    "steps": [
+      "Initialize an unordered_map to store value -> index.",
+      "Iterate over the array: for each number x, compute y = target - x.",
+      "If y exists in the map, return {map[y], i}.",
+      "Otherwise, insert x -> i into the map and continue."
+    ],
+    "code": "// C++\n#include <vector>\n#include <unordered_map>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        unordered_map<int,int> idx;\n        for (int i = 0; i < (int)nums.size(); ++i) {\n            int x = nums[i];\n            int y = target - x;\n            if (idx.count(y)) return {idx[y], i};\n            idx[x] = i;\n        }\n        return {};\n    }\n};\n",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)"
+  },
+  {
+    "problemName": "valid-parentheses",
+    "dataStructures": ["Stack", "Hash Map"],
+    "algorithm": "Stack Matching",
+    "steps": [
+      "Use a stack to track opening brackets.",
+      "Push when encountering '(', '[', '{'.",
+      "On closing bracket, check stack top matches the correct type.",
+      "If mismatch or stack empty, return false.",
+      "At end, stack must be empty."
+    ],
+    "code": "// C++\n#include <string>\n#include <stack>\n#include <unordered_map>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isValid(string s) {\n        unordered_map<char,char> mp = {{')','('}, {']','['}, {'}','{'}};\n        stack<char> st;\n        for (char c : s) {\n            if (c=='(' || c=='[' || c=='{') st.push(c);\n            else {\n                if (st.empty() || st.top() != mp[c]) return false;\n                st.pop();\n            }\n        }\n        return st.empty();\n    }\n};\n",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)"
+  },
+  {
+    "problemName": "merge-two-sorted-lists",
+    "dataStructures": ["Linked List"],
+    "algorithm": "Two-pointer Merge",
+    "steps": [
+      "Create a dummy node and a tail pointer.",
+      "Compare heads; append smaller to tail and advance.",
+      "When one list ends, connect the remainder of the other.",
+      "Return dummy->next."
+    ],
+    "code": "// C++ (LeetCode ListNode definition is provided)\n/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\nclass Solution {\npublic:\n    ListNode* mergeTwoLists(ListNode* l1, ListNode* l2) {\n        ListNode dummy(0);\n        ListNode* tail = &dummy;\n        while (l1 && l2) {\n            if (l1->val < l2->val) {\n                tail->next = l1;\n                l1 = l1->next;\n            } else {\n                tail->next = l2;\n                l2 = l2->next;\n            }\n            tail = tail->next;\n        }\n        tail->next = l1 ? l1 : l2;\n        return dummy.next;\n    }\n};\n",
+    "timeComplexity": "O(n+m)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "best-time-to-buy-and-sell-stock",
+    "dataStructures": ["Array"],
+    "algorithm": "Single Pass with Min Tracking",
+    "steps": [
+      "Track minimum price so far.",
+      "For each price, update max profit with price - minPrice.",
+      "Update minPrice if current price is lower."
+    ],
+    "code": "// C++\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        int minPrice = 1e9;\n        int ans = 0;\n        for (int p : prices) {\n            ans = max(ans, p - minPrice);\n            minPrice = min(minPrice, p);\n        }\n        return ans;\n    }\n};\n",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "valid-palindrome",
+    "dataStructures": ["Two Pointers"],
+    "algorithm": "Two-pointer Scan",
+    "steps": [
+      "Use two indices i and j.",
+      "Skip non-alphanumeric, compare lowercase chars.",
+      "If mismatch, return false; else continue."
+    ],
+    "code": "// C++\n#include <string>\n#include <cctype>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isPalindrome(string s) {\n        int i = 0, j = (int)s.size() - 1;\n        while (i < j) {\n            while (i < j && !isalnum(s[i])) ++i;\n            while (i < j && !isalnum(s[j])) --j;\n            if (tolower(s[i]) != tolower(s[j])) return false;\n            ++i; --j;\n        }\n        return true;\n    }\n};\n",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "invert-binary-tree",
+    "dataStructures": ["Binary Tree"],
+    "algorithm": "DFS swap children",
+    "steps": [
+      "If node is null, return null.",
+      "Swap left and right, recurse on children.",
+      "Return root."
+    ],
+    "code": "// C++\n/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\nclass Solution {\npublic:\n    TreeNode* invertTree(TreeNode* root) {\n        if (!root) return nullptr;\n        TreeNode* tmp = root->left;\n        root->left = root->right;\n        root->right = tmp;\n        invertTree(root->left);\n        invertTree(root->right);\n        return root;\n    }\n};\n",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(h)"
+  },
+  {
+    "problemName": "maximum-subarray",
+    "dataStructures": ["Array"],
+    "algorithm": "Kadane's Algorithm",
+    "steps": [
+      "Track current sum and best sum.",
+      "curr = max(x, curr + x), best = max(best, curr)."
+    ],
+    "code": "// C++\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSubArray(vector<int>& nums) {\n        int curr = nums[0], best = nums[0];\n        for (int i = 1; i < (int)nums.size(); ++i) {\n            curr = max(nums[i], curr + nums[i]);\n            best = max(best, curr);\n        }\n        return best;\n    }\n};\n",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "climbing-stairs",
+    "dataStructures": ["DP"],
+    "algorithm": "Bottom-up Fibonacci",
+    "steps": [
+      "If n <= 2 return n.",
+      "Iteratively compute using two variables."
+    ],
+    "code": "// C++\nclass Solution {\npublic:\n    int climbStairs(int n) {\n        if (n <= 2) return n;\n        int a = 1, b = 2;\n        for (int i = 3; i <= n; ++i) {\n            int c = a + b;\n            a = b;\n            b = c;\n        }\n        return b;\n    }\n};\n",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "fibonacci-number",
+    "dataStructures": ["DP / Math"],
+    "algorithm": "Iterative Fibonacci",
+    "steps": ["Handle base cases.", "Iterate updating two variables."],
+    "code": "// C++\nclass Solution {\npublic:\n    int fib(int n) {\n        if (n < 2) return n;\n        int a = 0, b = 1;\n        for (int i = 2; i <= n; ++i) {\n            int c = a + b;\n            a = b;\n            b = c;\n        }\n        return b;\n    }\n};\n",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "contains-duplicate",
+    "dataStructures": ["Hash Set"],
+    "algorithm": "Set Membership",
+    "steps": ["Insert into an unordered_set and check if already present."],
+    "code": "// C++\n#include <vector>\n#include <unordered_set>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool containsDuplicate(vector<int>& nums) {\n        unordered_set<int> seen;\n        for (int x : nums) {\n            if (seen.count(x)) return true;\n            seen.insert(x);\n        }\n        return false;\n    }\n};\n",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)"
+  },
+  {
+    "problemName": "merge-strings-alternately",
+    "dataStructures": ["String"],
+    "algorithm": "Two Pointers",
+    "steps": [
+      "Initialize two pointers i and j for word1 and word2.",
+      "Append characters alternately from word1 and word2.",
+      "When one string ends, append the rest of the other string."
+    ],
+    "code": "// C++\n#include <string>\nusing namespace std;\n\nclass Solution {\npublic:\n    string mergeAlternately(string word1, string word2) {\n        string res;\n        int i = 0, j = 0;\n        while (i < word1.size() || j < word2.size()) {\n            if (i < word1.size()) res.push_back(word1[i++]);\n            if (j < word2.size()) res.push_back(word2[j++]);\n        }\n        return res;\n    }\n};",
+    "timeComplexity": "O(n + m)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "greatest-common-divisor-of-strings",
+    "dataStructures": ["String"],
+    "algorithm": "GCD + String Check",
+    "steps": [
+      "If word1 + word2 != word2 + word1, return empty string.",
+      "Compute gcd of lengths of word1 and word2.",
+      "Return substring of word1 with length gcd."
+    ],
+    "code": "// C++\n#include <string>\n#include <numeric>\nusing namespace std;\n\nclass Solution {\npublic:\n    string gcdOfStrings(string str1, string str2) {\n        if (str1 + str2 != str2 + str1) return \"\";\n        int g = gcd((int)str1.size(), (int)str2.size());\n        return str1.substr(0, g);\n    }\n};",
+    "timeComplexity": "O(n + m)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "kids-with-the-greatest-number-of-candies",
+    "dataStructures": ["Array"],
+    "algorithm": "Greedy Traversal",
+    "steps": [
+      "Find the maximum candies among all kids.",
+      "For each kid, check if candies[i] + extraCandies >= max.",
+      "Return boolean result array."
+    ],
+    "code": "// C++\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> kidsWithCandies(vector<int>& candies, int extraCandies) {\n        int mx = *max_element(candies.begin(), candies.end());\n        vector<bool> res;\n        for (int c : candies)\n            res.push_back(c + extraCandies >= mx);\n        return res;\n    }\n};",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)"
+  },
+  {
+    "problemName": "can-place-flowers",
+    "dataStructures": ["Array"],
+    "algorithm": "Greedy Placement",
+    "steps": [
+      "Iterate through the flowerbed array.",
+      "For each position i, check if flowerbed[i] == 0 and neighbors are empty.",
+      "If yes, plant a flower and decrement n.",
+      "Return true if n <= 0."
+    ],
+    "code": "// C++\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canPlaceFlowers(vector<int>& flowerbed, int n) {\n        int m = flowerbed.size();\n        for (int i = 0; i < m && n > 0; i++) {\n            if (flowerbed[i] == 0 && (i == 0 || flowerbed[i-1] == 0) && (i == m-1 || flowerbed[i+1] == 0)) {\n                flowerbed[i] = 1;\n                n--;\n            }\n        }\n        return n <= 0;\n    }\n};",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "reverse-vowels-of-a-string",
+    "dataStructures": ["String"],
+    "algorithm": "Two Pointers",
+    "steps": [
+      "Use two pointers from start and end.",
+      "Move them until both point to vowels.",
+      "Swap vowels and continue until they cross."
+    ],
+    "code": "// C++\n#include <string>\n#include <unordered_set>\nusing namespace std;\n\nclass Solution {\npublic:\n    string reverseVowels(string s) {\n        unordered_set<char> vowels = {'a','e','i','o','u','A','E','I','O','U'};\n        int i = 0, j = s.size()-1;\n        while (i < j) {\n            while (i < j && !vowels.count(s[i])) i++;\n            while (i < j && !vowels.count(s[j])) j--;\n            swap(s[i], s[j]);\n            i++; j--;\n        }\n        return s;\n    }\n};",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "reverse-words-in-a-string",
+    "dataStructures": ["String"],
+    "algorithm": "Two-Pointer Parsing",
+    "steps": [
+      "Trim spaces and split words by space.",
+      "Reverse the order of words.",
+      "Join them with a single space."
+    ],
+    "code": "// C++\n#include <string>\n#include <sstream>\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    string reverseWords(string s) {\n        stringstream ss(s);\n        string word;\n        vector<string> words;\n        while (ss >> word) words.push_back(word);\n        reverse(words.begin(), words.end());\n        string res;\n        for (int i = 0; i < words.size(); i++) {\n            if (i) res += \" \";\n            res += words[i];\n        }\n        return res;\n    }\n};",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)"
+  },
+  {
+    "problemName": "product-of-array-except-self",
+    "dataStructures": ["Array"],
+    "algorithm": "Prefix and Suffix Multiplication",
+    "steps": [
+      "Initialize prefix and suffix arrays or use one-pass method.",
+      "Compute prefix products for each index.",
+      "Compute suffix products and multiply with prefix.",
+      "Return result array."
+    ],
+    "code": "// C++\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> productExceptSelf(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> res(n,1);\n        int prefix = 1;\n        for (int i = 0; i < n; i++) {\n            res[i] = prefix;\n            prefix *= nums[i];\n        }\n        int suffix = 1;\n        for (int i = n-1; i >= 0; i--) {\n            res[i] *= suffix;\n            suffix *= nums[i];\n        }\n        return res;\n    }\n};",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1) excluding output"
+  },
+  {
+    "problemName": "increasing-triplet-subsequence",
+    "dataStructures": ["Array"],
+    "algorithm": "Greedy",
+    "steps": [
+      "Maintain two variables: first = INF, second = INF.",
+      "Iterate through nums: update first if smaller, update second if larger than first but smaller than second.",
+      "If any number is greater than second, return true.",
+      "Return false otherwise."
+    ],
+    "code": "// C++\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool increasingTriplet(vector<int>& nums) {\n        int first = INT_MAX, second = INT_MAX;\n        for (int x : nums) {\n            if (x <= first) first = x;\n            else if (x <= second) second = x;\n            else return true;\n        }\n        return false;\n    }\n};",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "string-compression",
+    "dataStructures": ["Array"],
+    "algorithm": "Two Pointers",
+    "steps": [
+      "Use two pointers: one to read characters, one to write compressed result.",
+      "Count consecutive characters.",
+      "Write character and its count if >1.",
+      "Return new length."
+    ],
+    "code": "// C++\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    int compress(vector<char>& chars) {\n        int n = chars.size();\n        int write = 0;\n        for (int i = 0; i < n;) {\n            char c = chars[i];\n            int j = i;\n            while (j < n && chars[j] == c) j++;\n            chars[write++] = c;\n            if (j - i > 1) {\n                string cnt = to_string(j - i);\n                for (char d : cnt) chars[write++] = d;\n            }\n            i = j;\n        }\n        return write;\n    }\n};",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)"
+  },
+  {
+    "problemName": "move-zeroes",
+    "dataStructures": ["Array"],
+    "algorithm": "Two Pointers",
+    "steps": [
+      "Use pointer j to place the next non-zero element.",
+      "Iterate through nums: if nums[i] != 0, place it at nums[j] and increment j.",
+      "After iteration, fill the rest with zeros."
+    ],
+    "code": "// C++\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    void moveZeroes(vector<int>& nums) {\n        int j = 0;\n        for (int i = 0; i < nums.size(); i++) {\n            if (nums[i] != 0) {\n                nums[j++] = nums[i];\n            }\n        }\n        while (j < nums.size()) nums[j++] = 0;\n    }\n};",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)"
+  }
+]
